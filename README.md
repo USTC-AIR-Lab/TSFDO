@@ -20,7 +20,7 @@ To evaluate the performance and advantages of this distributed odometry framewor
 
 ## 1. Custom data
 ### 1.1 Sensor Configuration
-
+<!--
 <p align="center">
   <img src="figures/figure2.png" alt="figure1" width="500"/>
 </p>
@@ -35,15 +35,23 @@ To evaluate the performance and advantages of this distributed odometry framewor
 <p align="center">
   <em>figure2.  Details about the UAV and the ground vehicle</em>
 
-Four self-made UAVs and a ground mobile robot is utilized for data collection.
+-->
+<p align="center">
+  <img src="figures/new_robots.png" alt="figure1" width="650"/>
+</p>
+
+<p align="center">
+  <em>figure1.  Robots used for recording the valuation datat</em>
+
+Four self-made UAVs and four quadruped robots are utilized for data collection and real-world experiments.
 
 | Device | Type | Details |
 |:--------:|:------:|:------:|
 | LiDAR(Sequence-UAV_1,2,3,4)  | Livox MID 360 |  Range:70m FOV:360°*59° Freq:10Hz  |
-| LiDAR(Sequence-GR_1,2,3)  | Velodyne VLP-16 | Range:100m FOV:360°*40° Freq:10Hz |
+| LiDAR(Sequence-QR_1,2,3)  | Livox MID 360 |  Range:70m FOV:360°*59° Freq:10Hz  |
 | LiDAR(Sequence-Hete_1,2,3)  | Simulated MID360 |  Freq:10Hz  |
 | IMU(Sequence-UAV_1,2,3,4)  | Livox MID 360 built-in ICM40609 |   Freq:200Hz   |
-| IMU (Sequence-GR_1,2,3) | WHEELTEC N100 9-axis |    Freq:100Hz  |
+| IMU(Sequence-QR_1,2,3)  | Livox MID 360 built-in ICM40609 |   Freq:200Hz   |
 | IMU(Sequence-Hete_1,2,3)  |  GAZEBO imu_plugin   |   Freq:50Hz |
 | UWB |  Nooploop LinkTrack(Tag-Tag TWR) P-BS2 |  Range:200m Accuracy:±10cm Freq:50Hz  |
 | RTK  | Beitian BG-620 GNSS Receiver (RTK mode)|  Accuracy:±1.5cm Freq:1Hz  |
@@ -64,16 +72,16 @@ For simulated datasets, we obtain the ground truth from gazebo topic /gazebo/mod
 ### 1.4 Dataset Analysis
 
 <p align="center">
-  <img src="figures/figure4.png" alt="figure3" width="600"/>
+  <img src="figures/new_trajectories.png" alt="figure2" width="600"/>
 </p>
 
 <p align="center">
-  <em>figure3.  Trajectories of the ground robot when collecting sequences: Sequence-GR_1 (blue), Sequence-GR_2 (yellow), and Sequence-GR_3 (red)</em>
+  <em>figure2.  Trajectories of the quadruped robots when collecting sequences: Sequence-QR_1 (Red), Sequence-QR_2 (yellow), and Sequence-QR_3 (Blue)</em>
 </p>
 
 Four UAVs form a multi-robot system for data collection.
 
-For the ground robot sequence, data are collected by a single robot. Specifically, the data obtained from three different trajectories, containing IMU and LiDAR measurements, are merged into one multi-robot sequence, which is treated as data from a system of three robots as shown in the above figure. Using the ground truth obtained via GNSS, the relative distances among the robots are computed and used as UWB measurements. In this way, a multi-robot dataset containing IMU, LiDAR, and UWB information is constructed. 
+Three quadruped robots, i.e., quadruped robots 1-3 shown in Fig. 1, are used to collect sequences without trajectory overlap among different robots. These sequences are used to compare TSFDO with existing cooperative odometry approaches in non-overlap scenarios, thereby evaluating the robustness of TSFDO when inter-robot LiDAR point-cloud overlap is minimal or nearly unavailable.
 
 The heterogeneous sequences generated in the Gazebo simulation are collected using a team of four robots: two UAVs (robots 1 and 2) and two ground robots (robots 3 and 4). Sequence-Here 3 contains the longest trajectories among all sequences used in our experiments.
 
@@ -84,9 +92,9 @@ The heterogeneous sequences generated in the Gazebo simulation are collected usi
 | Sequence-UAV_2  | 107 | RTK | uav0:103  uav1:107  uav4:94   uav5:75 | 1.3GB |IMU LiDAR UWB RTK|
 | Sequence-UAV_3  | 179 | RTK | uav0:109  uav1:106  uav4:115  uav5:177| 2.0GB |IMU LiDAR UWB RTK|
 | Sequence-UAV_4  | 126 | RTK | uav0:111  uav1:106  uav4:99   uav5:44 | 1.3GB |IMU LiDAR UWB RTK|
-| Sequence-GR_1   | 406 | RTK | Alpha:248 Bob:229 Carol:178 | 5.1GB |IMU LiDAR RTK|
-| Sequence-GR_2   | 436 | RTK | Alpha:226 Bob:199 Carol:240 | 5.3GB |IMU LiDAR RTK|
-| Sequence-GR_3   | 692 | RTK | Alpha:420 Bob:424 Carol:443 | 9.7GB |IMU LiDAR RTK|
+| Sequence-QR_1   | 147 | RTK | dog1:199 dog2:82 dog3:65 | 1.5GB |IMU LiDAR UWB RTK|
+| Sequence-QR_2   | 84 | RTK | dog1:81 dog2:50 dog3:52 | 0.9GB |IMU LiDAR UWB RTK|
+| Sequence-QR_3   | 205 | RTK | dog1:104 dog2:91 dog3:40 | 2.2GB |IMU LiDAR UWB RTK|
 | Sequence-Hete_1 | 72  | /gazebo/model_states | iris_0:304 iris_1:252 iris_2:189 iris_3:230   | 522MB |simulated IMU LiDAR UWB|
 | Sequence-Hete_2 | 79  | /gazebo/model_states | iris_0:394 iris_1:361 iris_2:188 iris_3:229   | 582MB |simulated IMU LiDAR UWB|
 | Sequence-Hete_3 | 205 | /gazebo/model_states | iris_0:1616 iris_1:1174 iris_2:492 iris_3:500 | 1.5GB |simulated IMU LiDAR UWB|
@@ -106,15 +114,15 @@ Our research utilizes the ROS bag format for sensor data storage, a standard in 
 | IMU(Sequence-UAV_1,2,3,4)    | /agent_id/livox/imu   |  sensor_msgs/Imu  |
 | UWB(Sequence-UAV_1,2,3,4)    | /agent_id/nlink_linktrack_nodeframe2 |  nlink_parser/LinktrackNodeframe2  |
 | RTK(Sequence-UAV_1,2,3,4)    | /agent_id/global_position/raw/fix |  sensor_msgs/NavSatFix  |
-| LiDAR(Sequence-GR_1,2,3)     | /agent_id/velodyne_points | sensor_msgs/PointCloud2 |
-| IMU(Sequence-GR_1,2,3)       | /agent_id/imu/data |  sensor_msgs/Imu  |
-| RTK(Sequence-GR_1,2,3)       | /agent_id/fix |  sensor_msgs/NavSatFix  |
-| simulated UWB(Sequence-GR_1,2,3)       | /agent_id/nlink_linktrack_nodeframe2 | std_msgs/Float32MultiArray  |
-| simulated UWB(Sequence-Hete_1,2,3)      | /agent_id/nlink_linktrack_nodeframe2 | std_msgs/Float64MultiArray |
+| LiDAR(Sequence-QR_1,2,3)     | /agent_id/livox/lidar | livox_ros_driver2/CustomMsg |
+| IMU(Sequence-QR_1,2,3)       | /agent_id/livox/imu |  sensor_msgs/Imu  |
+| UWB(Sequence-QR_1,2,3)    | /agent_id/nlink_linktrack_nodeframe2 |  nlink_parser/LinktrackNodeframe2  |
+| RTK(Sequence-QR_1,2,3)       | /agent_id/fix |  sensor_msgs/NavSatFix  |
 | LiDAR(Sequence-Hete_1,2,3)    | /agent_id/scan|  livox_ros_driver/CustomMsg |
 | IMU(Sequence-Hete_1,2,3)      | /agent_id/mavros/imu/data  /agent_id/imu/data | sensor_msgs/Imu |
+| simulated UWB(Sequence-Hete_1,2,3)      | /agent_id/nlink_linktrack_nodeframe2 | std_msgs/Float64MultiArray |
 
-Agent_id stands for (uav0,uav1,uav4,uav5) or (Alpha,Bob,Carol) or (iris_0,iris_1,iris_2,iris_3).
+Agent_id stands for (uav0,uav1,uav4,uav5) or (dog1,dog2,dog3) or (iris_0,iris_1,iris_2,iris_3).
 The detailed breakdown of the individual data fields contained within the Ultra-Wideband (UWB) dataset please refer to [S3E](https://pengyu-team.github.io/S3E).
 
 This project provides partial experimental data (in ROS bag format) for obtaining the experimental results in the paper.  
