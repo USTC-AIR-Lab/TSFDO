@@ -39,7 +39,8 @@ To evaluate the performance and advantages of this distributed odometry framewor
 <p align="center">
   <a href="figures/new_robots.png">
     <img src="figures/new_robots.png"
-         alt="Robotic platforms"/>
+         alt="Robotic platforms"
+         width="1000"/>
   </a>
 </p>
 
